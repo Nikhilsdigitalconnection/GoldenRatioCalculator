@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Golden Ratio Calculator</title>
+  <style>
+    body { font-family: Arial; padding: 30px; background: #f8f8f8; }
+    .box { background: white; padding: 20px; border-radius: 12px; width: 360px; }
+    input { width: 100%; padding: 10px; margin-top: 8px; font-size: 16px; }
+    .result { margin-top: 15px; padding: 12px; background: #eee; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Golden Ratio Calculator (φ)</h2>
+    <p>Enter a value:</p>
+    <input type="number" id="value" placeholder="Enter number..." oninput="calculate()">
+
+    <div class="result">
+      <p><b>Golden Expansion (× φ):</b> <span id="bigger">-</span></p>
+      <p><b>Golden Reduction (÷ φ):</b> <span id="smaller">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    const phi = 1.61803398875;
+
+    function calculate() {
+      let val = parseFloat(document.getElementById("value").value);
+
+      if (isNaN(val)) {
+        document.getElementById("bigger").innerText = "-";
+        document.getElementById("smaller").innerText = "-";
+        return;
+      }
+
+      document.getElementById("bigger").innerText = (val * phi).toFixed(3);
+      document.getElementById("smaller").innerText = (val / phi).toFixed(3);
+    }
+  </script>
+</body>
+</html>

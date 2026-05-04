@@ -1,40 +1,96 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Golden Ratio Calculator</title>
+  <title>Regressing Golden Ratio Calculator</title>
   <style>
-    body { font-family: Arial; padding: 30px; background: #f8f8f8; }
-    .box { background: white; padding: 20px; border-radius: 12px; width: 360px; }
-    input { width: 100%; padding: 10px; margin-top: 8px; font-size: 16px; }
-    .result { margin-top: 15px; padding: 12px; background: #eee; border-radius: 8px; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f8f8f8;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0px 3px 12px rgba(0,0,0,0.08);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #eee;
+    }
   </style>
 </head>
+
 <body>
   <div class="box">
-    <h2>Golden Ratio Calculator (φ)</h2>
-    <p>Enter a value:</p>
-    <input type="number" id="value" placeholder="Enter number..." oninput="calculate()">
+    <h2>Regressing Golden Ratio Calculator (φ)</h2>
 
-    <div class="result">
-      <p><b>Golden Expansion (× φ):</b> <span id="bigger">-</span></p>
-      <p><b>Golden Reduction (÷ φ):</b> <span id="smaller">-</span></p>
-    </div>
+    <p>Enter a starting value:</p>
+    <input type="number" id="startValue" placeholder="Enter number..." oninput="calculate()">
+
+    <p>How many regression steps?</p>
+    <input type="number" id="steps" value="10" min="1" max="50" oninput="calculate()">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
   </div>
 
   <script>
     const phi = 1.61803398875;
 
     function calculate() {
-      let val = parseFloat(document.getElementById("value").value);
+      let start = parseFloat(document.getElementById("startValue").value);
+      let steps = parseInt(document.getElementById("steps").value);
 
-      if (isNaN(val)) {
-        document.getElementById("bigger").innerText = "-";
-        document.getElementById("smaller").innerText = "-";
-        return;
+      let resultsTable = document.getElementById("results");
+      resultsTable.innerHTML = "";
+
+      if (isNaN(start) || isNaN(steps)) return;
+
+      let current = start;
+
+      for (let i = 0; i <= steps; i++) {
+        let row = document.createElement("tr");
+
+        let stepCell = document.createElement("td");
+        stepCell.textContent = i;
+
+        let valueCell = document.createElement("td");
+        valueCell.textContent = current.toFixed(6);
+
+        row.appendChild(stepCell);
+        row.appendChild(valueCell);
+
+        resultsTable.appendChild(row);
+
+        // regress (divide by phi)
+        current = current / phi;
       }
-
-      document.getElementById("bigger").innerText = (val * phi).toFixed(3);
-      document.getElementById("smaller").innerText = (val / phi).toFixed(3);
     }
   </script>
 </body>
